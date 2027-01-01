@@ -1,106 +1,616 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <!-- Basic -->
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Stock Education Hub – Start Learning</title>
-  <meta name="description" content="100% free stock market education. Learn chart reading, technical analysis, and risk management. No buy/sell tips. For learning purpose only.">
-  <link rel="canonical" href="https://example.com/">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Guru Bhai King | Official Community</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-dark: #07090e;
+            --card-bg: rgba(16, 20, 29, 0.78);
+            --gold-1: #ffd700;
+            --gold-2: #ffb300;
+            --gold-glow: rgba(255, 196, 0, 0.35);
+            --tg-blue: #229ED9;
+            --tg-dark: #1780b3;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+        }
 
-  <!-- Performance -->
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;700&display=swap" rel="stylesheet">
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
 
-  <!-- Favicons (optional) -->
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📊</text></svg>">
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            min-height: 100vh;
+            min-height: 100dvh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            overflow-x: hidden;
+            position: relative;
+            padding: 20px 16px 96px;
+        }
 
-  <!-- Open Graph -->
-  <meta property="og:title" content="Stock Education Hub – Start Learning">
-  <meta property="og:description" content="Learn charts & risk management. No buy/sell tips. 100% educational.">
-  <meta property="og:type" content="website">
-  <meta property="og:url" content="https://example.com/">
-  <meta property="og:image" content="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?q=80&w=1600&auto=format&fit=crop">
+        /* Animated Background Grid & Orbs */
+        .bg-grid {
+            position: fixed;
+            inset: 0;
+            background-image: 
+                linear-gradient(rgba(255, 215, 0, 0.04) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 215, 0, 0.04) 1px, transparent 1px);
+            background-size: 36px 36px;
+            z-index: -2;
+            mask-image: radial-gradient(circle at center, black 35%, transparent 80%);
+            -webkit-mask-image: radial-gradient(circle at center, black 35%, transparent 80%);
+        }
 
-  <!-- Minimal CSS (inline for speed) -->
-  <style>
-    :root{
-      --bg1:#0c0c1d;
-      --bg2:#1a1a2b;
-      --brand: #00f0ff;
-      --brand-2:#00f0ff;
-      --text:#ffffff;
-      --muted:#b5b5c3;
-    }
-    *{box-sizing:border-box}
-    html,body{margin:0;padding:0}
-    body{
-      font-family: 'Inter', system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
-      color:var(--text);
-      background:
-        linear-gradient(135deg, rgba(0,0,0,.45), rgba(0,0,0,.45)),
-        url('https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?q=80&w=1600&auto=format&fit=crop') no-repeat center/cover fixed;
-      -webkit-font-smoothing:antialiased; -moz-osx-font-smoothing:grayscale;
-      min-height:100vh;
-    }
-    .container{
-      max-width:520px; margin:0 auto; padding:24px 18px; text-align:center; min-height:100vh; display:flex; flex-direction:column; justify-content:center;
-      backdrop-filter: saturate(130%);
-    }
-    .badge{display:inline-block; font-size:.78rem; padding:6px 10px; border:1px solid #2a2a3a; border-radius:999px; color:#d6eaff; background:rgba(0,240,255,.08); margin-bottom:14px}
-    h1{font-size:1.9rem; line-height:1.2; margin:6px 0 10px; background:linear-gradient(90deg,var(--brand-2),var(--brand)); -webkit-background-clip:text; background-clip:text; color:transparent;}
-    .sub{font-size:1rem; color:var(--muted); margin:0 auto 16px; max-width:36ch}
-    .pill{
-      display:inline-flex; align-items:center; gap:8px; padding:8px 12px; border-radius:999px; background:rgba(0,255,153,.07); border:1px dashed rgba(0,255,153,.35); color:#d8ffe9; font-size:.9rem; margin:6px 0 18px;
-    }
-    ul.bullets{list-style:none; padding:0; margin:0 0 18px}
-    ul.bullets li{margin:8px 0; color:#e9eef9}
-    .cta{
-      display:inline-block; text-decoration:none; background:var(--brand); color:#041b14; padding:14px 18px; font-weight:700; border-radius:12px; box-shadow:0 0 0 0 rgba(0,255,153,.6); transform:translateZ(0);
-      transition:transform .15s ease;
-      animation:pulse 1.6s infinite;
-    }
-    .cta:active{transform:scale(.98)}
-    @keyframes pulse{
-      0%{box-shadow:0 0 0 0 rgba(0,255,153,.55)}
-      70%{box-shadow:0 0 0 20px rgba(0,255,153,0)}
-      100%{box-shadow:0 0 0 0 rgba(0,255,153,0)}
-    }
-    .fineprint{font-size:.86rem; color:var(--muted); margin:18px auto 0; max-width:44ch}
-    .disclaimer{font-size:.78rem; color:#9aa4b2; margin:18px auto 0; max-width:50ch}
-    .safe{display:flex; align-items:center; justify-content:center; gap:8px; margin-top:14px; color:#a1ffd6; font-size:.9rem}
-    .shield{width:18px; height:18px; display:inline-block; border-radius:4px; background:linear-gradient(135deg,#0df,#0f9)}
-    footer{opacity:.8; margin-top:22px; font-size:.78rem; color:#9aa4b2}
-  </style>
+        .orb {
+            position: fixed;
+            border-radius: 50%;
+            filter: blur(85px);
+            z-index: -1;
+            animation: floatOrb 8s ease-in-out infinite alternate;
+        }
+
+        .orb-1 {
+            width: 280px;
+            height: 280px;
+            background: rgba(255, 187, 0, 0.16);
+            top: -60px;
+            left: -80px;
+        }
+
+        .orb-2 {
+            width: 260px;
+            height: 260px;
+            background: rgba(34, 158, 217, 0.18);
+            bottom: -40px;
+            right: -70px;
+            animation-delay: -4s;
+        }
+
+        @keyframes floatOrb {
+            0% { transform: translate(0, 0) scale(1); }
+            100% { transform: translate(25px, 35px) scale(1.12); }
+        }
+
+        /* Main Mobile Card */
+        .container {
+            width: 100%;
+            max-width: 410px;
+            background: var(--card-bg);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 215, 0, 0.22);
+            border-radius: 28px;
+            padding: 32px 22px 26px;
+            text-align: center;
+            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--gold-1), transparent);
+            animation: borderSweep 3.5s linear infinite;
+        }
+
+        @keyframes borderSweep {
+            0% { left: -100%; }
+            100% { left: 100%; }
+        }
+
+        /* Live Badge */
+        .live-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(16, 185, 129, 0.12);
+            border: 1px solid rgba(16, 185, 129, 0.35);
+            padding: 6px 14px;
+            border-radius: 50px;
+            font-size: 12px;
+            font-weight: 700;
+            color: #34d399;
+            letter-spacing: 0.4px;
+            margin-bottom: 22px;
+            text-transform: uppercase;
+        }
+
+        .live-dot {
+            width: 8px;
+            height: 8px;
+            background: #10b981;
+            border-radius: 50%;
+            box-shadow: 0 0 10px #10b981;
+            animation: pulseDot 1.4s infinite;
+        }
+
+        @keyframes pulseDot {
+            0%, 100% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.4); opacity: 0.6; }
+        }
+
+        /* Logo Avatar with Glowing Ring */
+        .avatar-wrapper {
+            position: relative;
+            width: 108px;
+            height: 108px;
+            margin: 0 auto 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .avatar-ring {
+            position: absolute;
+            inset: 0;
+            border-radius: 50%;
+            padding: 3px;
+            background: conic-gradient(from 0deg, var(--gold-1), transparent, var(--tg-blue), transparent, var(--gold-1));
+            animation: spinRing 5s linear infinite;
+            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor;
+            mask-composite: exclude;
+        }
+
+        @keyframes spinRing {
+            100% { transform: rotate(360deg); }
+        }
+
+        .avatar-inner {
+            width: 92px;
+            height: 92px;
+            border-radius: 50%;
+            background: radial-gradient(circle at 30% 30%, #1e293b, #090d16);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 0 30px var(--gold-glow);
+            border: 1px solid rgba(255, 215, 0, 0.3);
+            overflow: hidden;
+        }
+
+        .brand-logo {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 50%;
+        }
+
+        /* Brand Name */
+        .brand-name {
+            font-family: 'Cinzel', serif;
+            font-size: 30px;
+            font-weight: 800;
+            line-height: 1.15;
+            letter-spacing: 0.8px;
+            background: linear-gradient(135deg, #fff6cc 0%, #ffd700 45%, #ff9900 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 6px 24px rgba(255, 196, 0, 0.25);
+            margin-bottom: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+        }
+
+        .verified-icon {
+            width: 22px;
+            height: 22px;
+            flex-shrink: 0;
+        }
+
+        .subtitle {
+            font-size: 13.5px;
+            color: var(--text-muted);
+            font-weight: 500;
+            margin-bottom: 24px;
+            line-height: 1.45;
+        }
+
+        /* Primary Telegram CTA Button */
+        .tg-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            width: 100%;
+            padding: 16px 20px;
+            border-radius: 16px;
+            background: linear-gradient(135deg, #29a9eb 0%, #1682ba 100%);
+            color: #ffffff;
+            text-decoration: none;
+            font-size: 16px;
+            font-weight: 800;
+            letter-spacing: 0.4px;
+            text-transform: uppercase;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 10px 28px rgba(34, 158, 217, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            animation: btnPulse 2.2s infinite;
+        }
+
+        .tg-btn:active {
+            transform: scale(0.97);
+        }
+
+        .tg-btn::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -75%;
+            width: 50%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.35), transparent);
+            transform: skewX(-22deg);
+            animation: shine 2.8s infinite;
+        }
+
+        @keyframes shine {
+            0% { left: -75%; }
+            55%, 100% { left: 135%; }
+        }
+
+        @keyframes btnPulse {
+            0%, 100% { box-shadow: 0 10px 28px rgba(34, 158, 217, 0.45); }
+            50% { box-shadow: 0 10px 38px rgba(34, 158, 217, 0.78), 0 0 0 6px rgba(34, 158, 217, 0.14); }
+        }
+
+        .tg-icon {
+            width: 24px;
+            height: 24px;
+            fill: currentColor;
+        }
+
+        /* Trust Counter Note */
+        .timer-bar {
+            margin-top: 14px;
+            font-size: 12.5px;
+            color: #cbd5e1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+        }
+
+        .timer-highlight {
+            color: var(--gold-1);
+            font-weight: 700;
+            font-variant-numeric: tabular-nums;
+        }
+
+        /* Stats Grid */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            margin-top: 24px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .stat-box {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            border-radius: 14px;
+            padding: 12px 6px;
+        }
+
+        .stat-value {
+            font-size: 17px;
+            font-weight: 800;
+            color: var(--gold-1);
+            margin-bottom: 2px;
+        }
+
+        .stat-label {
+            font-size: 11px;
+            color: var(--text-muted);
+            font-weight: 500;
+        }
+
+        /* Highlights List */
+        .features {
+            margin-top: 18px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            text-align: left;
+        }
+
+        .feature-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 13px;
+            color: #e2e8f0;
+            background: rgba(255, 255, 255, 0.025);
+            padding: 10px 14px;
+            border-radius: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .check-badge {
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: rgba(255, 215, 0, 0.14);
+            color: var(--gold-1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            font-weight: 800;
+            flex-shrink: 0;
+        }
+
+        /* Footer Legal Links */
+        .footer-links {
+            margin-top: 20px;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 12px;
+            font-size: 11.5px;
+        }
+
+        .footer-links button {
+            background: none;
+            border: none;
+            color: #64748b;
+            font-family: inherit;
+            font-size: 11.5px;
+            cursor: pointer;
+            text-decoration: underline;
+        }
+
+        /* Sticky Mobile Bottom CTA */
+        .sticky-bar {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            padding: 12px 16px calc(12px + env(safe-area-inset-bottom));
+            background: rgba(7, 9, 14, 0.9);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border-top: 1px solid rgba(255, 215, 0, 0.16);
+            display: flex;
+            justify-content: center;
+            z-index: 50;
+        }
+
+        .sticky-btn {
+            width: 100%;
+            max-width: 410px;
+            padding: 13px 18px;
+            font-size: 15px;
+            border-radius: 14px;
+            animation: none;
+        }
+
+        /* Modal Popup */
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.78);
+            backdrop-filter: blur(6px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            z-index: 100;
+        }
+
+        .modal-overlay.active {
+            display: flex;
+        }
+
+        .modal-box {
+            background: #10141d;
+            border: 1px solid rgba(255, 215, 0, 0.25);
+            border-radius: 20px;
+            max-width: 390px;
+            width: 100%;
+            padding: 22px;
+            color: #cbd5e1;
+            font-size: 13px;
+            line-height: 1.55;
+            position: relative;
+        }
+
+        .modal-box h3 {
+            color: var(--gold-1);
+            margin-bottom: 10px;
+            font-size: 17px;
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 14px;
+            right: 16px;
+            background: none;
+            border: none;
+            color: #94a3b8;
+            font-size: 22px;
+            cursor: pointer;
+        }
+    </style>
 </head>
 <body>
-  <main class="container">
-    <span class="badge">100% Educational • Policy Safe</span>
-    <h1>Stock Education Hub – Start Learning</h1>
-    <p class="sub">Education only – no investment advice</p>
 
-    <div class="pill">🚫 No Buy/Sell Tips • ✅ For Learning Purpose Only</div>
+    <div class="bg-grid"></div>
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
 
-    <ul class="bullets" aria-label="What you'll learn">
-      <li>• Chart basics & risk rules (no return promises)</li>
-      <li>• How to read trends without speculation</li>
-      <li>• Market discipline & common mistakes</li>
-    </ul>
+    <main class="container">
+        <div class="live-badge">
+            <span class="live-dot"></span>
+            <span id="online-count">1,428</span> Members Online
+        </div>
 
-    <!-- CTA goes to a page-specific bridge -->
-    <a class="cta" href="bridge-lp2.html" rel="nofollow">Start Learning</a>
+        <div class="avatar-wrapper">
+            <div class="avatar-ring"></div>
+            <div class="avatar-inner">
+                <!-- Apna ImgBB ya direct Logo URL yahan paste karein -->
+                <img src="https://i.ibb.co/REPLACE_WITH_YOUR_LOGO_URL/logo.jpg" alt="Guru Bhai King Logo" class="brand-logo" onerror="this.style.display='none'; document.getElementById('fallback-crown').style.display='block';">
+                <svg id="fallback-crown" style="display:none; width:46px; height:46px; filter:drop-shadow(0 0 8px rgba(255,215,0,0.6));" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M2.5 18.5H21.5L22.5 7.5L17 11.5L12 4.5L7 11.5L1.5 7.5L2.5 18.5Z" fill="url(#goldGrad)" stroke="#FFF3B0" stroke-width="1" stroke-linejoin="round"/>
+                    <rect x="3" y="20" width="18" height="2" rx="1" fill="url(#goldGrad)"/>
+                    <defs>
+                        <linearGradient id="goldGrad" x1="2" y1="4.5" x2="22" y2="21" gradientUnits="userSpaceOnUse">
+                            <stop stop-color="#FFF2A8"/>
+                            <stop offset="0.5" stop-color="#FFD700"/>
+                            <stop offset="1" stop-color="#D97706"/>
+                        </linearGradient>
+                    </defs>
+                </svg>
+            </div>
+        </div>
 
-    <div class="safe"><span class="shield" aria-hidden="true"></span> Ad Policy Friendly Content</div>
+        <h1 class="brand-name">
+            Guru Bhai King
+            <svg class="verified-icon" viewBox="0 0 24 24" fill="#229ED9" xmlns="http://www.w3.org/2000/svg">
+                <path d="M12 2L14.8 4.2L18.4 4L19.6 7.4L22.6 9.5L21.6 13L22.6 16.5L19.6 18.6L18.4 22L14.8 21.8L12 24L9.2 21.8L5.6 22L4.4 18.6L1.4 16.5L2.4 13L1.4 9.5L4.4 7.4L5.6 4L9.2 4.2L12 2Z"/>
+                <path d="M8.5 12.5L10.8 14.8L15.8 9.8" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+            </svg>
+        </h1>
+        <p class="subtitle">Official Telegram Channel &amp; Daily Updates Community</p>
 
-    <p class="fineprint">We focus on concepts & frameworks suitable for beginners.</p>
-    <p class="disclaimer"><em>This website is for educational purposes only. We do not provide investment, trading, or financial advice.</em></p>
+        <a href="https://t.me/+AEbSa36qWJs3ZDQ1" target="_blank" rel="noopener noreferrer" class="tg-btn tg-track">
+            <svg class="tg-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                <path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/>
+            </svg>
+            Join Telegram Channel
+        </a>
 
-    <footer>© <span id="y"></span> Market Basics Learning Hub</footer>
-  </main>
+        <div class="timer-bar">
+            <span>Free joining closes in</span>
+            <span class="timer-highlight" id="countdown">04:59</span>
+        </div>
 
-  <script>
-    document.getElementById('y').textContent = new Date().getFullYear();
-  </script>
+        <div class="stats-grid">
+            <div class="stat-box">
+                <div class="stat-value">45K+</div>
+                <div class="stat-label">Members</div>
+            </div>
+            <div class="stat-box">
+                <div class="stat-value">24/7</div>
+                <div class="stat-label">Updates</div>
+            </div>
+            <div class="stat-box">
+                <div class="stat-value">Free</div>
+                <div class="stat-label">Entry</div>
+            </div>
+        </div>
+
+        <div class="features">
+            <div class="feature-item">
+                <span class="check-badge">✓</span>
+                <span>Fast &amp; verified daily channel updates</span>
+            </div>
+            <div class="feature-item">
+                <span class="check-badge">✓</span>
+                <span>Direct community insights &amp; analysis</span>
+            </div>
+            <div class="feature-item">
+                <span class="check-badge">✓</span>
+                <span>Instant mobile alerts on Telegram</span>
+            </div>
+        </div>
+
+        <div class="footer-links">
+            <button onclick="openModal('privacy')">Privacy Policy</button>
+            <button onclick="openModal('terms')">Terms</button>
+            <button onclick="openModal('disclaimer')">Disclaimer</button>
+        </div>
+    </main>
+
+    <!-- Sticky Bottom Telegram Button -->
+    <div class="sticky-bar">
+        <a href="https://t.me/+AEbSa36qWJs3ZDQ1" target="_blank" rel="noopener noreferrer" class="tg-btn sticky-btn tg-track">
+            <svg class="tg-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                <path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/>
+            </svg>
+            Join Guru Bhai King Now
+        </a>
+    </div>
+
+    <!-- Modal -->
+    <div class="modal-overlay" id="modalOverlay" onclick="closeModal(event)">
+        <div class="modal-box" onclick="event.stopPropagation()">
+            <button class="modal-close" onclick="closeModal()">&times;</button>
+            <h3 id="modalTitle">Disclaimer</h3>
+            <p id="modalContent"></p>
+        </div>
+    </div>
+
+    <script>
+        // Countdown Timer
+        let totalSeconds = 299;
+        const countdownEl = document.getElementById('countdown');
+        setInterval(() => {
+            if (totalSeconds <= 0) totalSeconds = 299;
+            const mins = String(Math.floor(totalSeconds / 60)).padStart(2, '0');
+            const secs = String(totalSeconds % 60).padStart(2, '0');
+            countdownEl.textContent = `${mins}:${secs}`;
+            totalSeconds--;
+        }, 1000);
+
+        // Live Online Counter Subtle Animation
+        const onlineEl = document.getElementById('online-count');
+        let currentOnline = 1428;
+        setInterval(() => {
+            const delta = Math.floor(Math.random() * 11) - 4;
+            currentOnline = Math.max(1350, Math.min(1580, currentOnline + delta));
+            onlineEl.textContent = currentOnline.toLocaleString('en-IN');
+        }, 3200);
+
+        // Legal Modals
+        const modalTexts = {
+            privacy: {
+                title: 'Privacy Policy',
+                content: 'We respect your privacy. This page does not collect personal information directly. Clicking the Telegram button redirects you to the official Telegram platform.'
+            },
+            terms: {
+                title: 'Terms & Conditions',
+                content: 'By accessing this community page, you agree to follow Telegram platform guidelines and community rules. Content shared is solely for informational purposes.'
+            },
+            disclaimer: {
+                title: 'Disclaimer',
+                content: 'All updates shared inside the Guru Bhai King Telegram community are for educational and informational purposes only. This site is not affiliated with Meta or Telegram.'
+            }
+        };
+
+        function openModal(type) {
+            document.getElementById('modalTitle').textContent = modalTexts[type].title;
+            document.getElementById('modalContent').textContent = modalTexts[type].content;
+            document.getElementById('modalOverlay').classList.add('active');
+        }
+
+        function closeModal() {
+            document.getElementById('modalOverlay').classList.remove('active');
+        }
+    </script>
 </body>
 </html>
